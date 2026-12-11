@@ -1,6 +1,6 @@
 # ue-linux-win64
 
-Cross-compile and package **Unreal Engine 5.8** (and experimental **5.9-preview**) C++ and Blueprint projects from **Linux (`x86_64-linux`) to Windows (`Win64`)** using `clang-cl`, `lld-link`, `llvm-rc`, and `xwin` (MSVC + Windows 11 SDK sysroot) with **Vulkan SM5/SM6** shaders and **Intel ISPC** SIMD acceleration (`SSE4`, `AVX`, `AVX2`, `AVX-512`).
+Cross-compile and package **Unreal Engine 5.8 and 5.9** C++ and Blueprint projects from **Linux (`x86_64-linux`) to Windows (`Win64`)** using `clang-cl`, `lld-link`, `llvm-rc`, and `xwin` (MSVC + Windows 11 SDK sysroot) with **Vulkan SM5/SM6** shaders and **Intel ISPC** SIMD acceleration (`SSE4`, `AVX`, `AVX2`, `AVX-512`).
 
 No Windows VM or Visual Studio installation required — works both from the CLI and directly inside the **Linux Unreal Editor UI** (`Edit -> Project Settings -> Platforms -> Windows` and `Platforms -> Windows -> Package Project`).
 
@@ -17,41 +17,44 @@ Out of the box, Unreal Engine on Linux disables the `Win64` target platform beca
 6. `BootstrapPackagedGame` (`<Project>.exe` root launcher) relies on Win32 `UpdateResourceW` during staging on Windows hosts; on Linux hosts we add a fallback that automatically discovers `<Project>\Binaries\Win64\<Project>*.exe`.
 
 This repository provides:
-- [`patches/ue5.8-linux-win64.patch`](patches/ue5.8-linux-win64.patch) & [`patches/ue5.9-linux-win64.patch`](patches/ue5.9-linux-win64.patch): Clean unified patches (`patch -p1`) for Unreal Engine 5.8.x (and experimental 5.9-preview) source builds.
+- [`patches/ue5.8-linux-win64.patch`](patches/ue5.8-linux-win64.patch) & [`patches/ue5.9-linux-win64.patch`](patches/ue5.9-linux-win64.patch): Clean unified patches (`patch -p1`) for Unreal Engine 5.8.x and 5.9.x source builds.
 - [`bin/ue-linux-win64`](bin/ue-linux-win64): A standalone CLI tool to download/configure the `xwin` sysroot, configure the hybrid ISPC wrapper, patch & compile the engine modules, configure projects, and package `Win64` builds from Linux.
 - [`flake.nix`](flake.nix): Reproducible Nix package & devShell with `xwin`, `clang-20`, `lld-20` (with `libxml2` manifest embedding support), `llvm-rc`, and `wine64`.
 
 ---
 
-## Unreal Engine 5.9 (Preview / Experimental)
+## Unreal Engine 5.9 Support
 
 > [!NOTE]
 > **Support Policy — Stable vs. Preview Releases**
-> - **Stable releases (`5.8.x`)**: Actively maintained and directly tested by the maintainer.
-> - **Preview releases (`5.9-preview`)**: Provided on an **experimental, best-effort basis** without guarantee (early community rebase, not directly validated by the maintainer, and subject to upstream changes until Epic's final stable release).
+> - **Stable releases (`5.8.x`, `5.9.x`)**: Actively maintained and directly tested (`5.8.4` and `5.9.0-release`).
+> - **Preview releases**: Provided on an experimental, best-effort basis without guarantee until Epic's final stable release.
 
-`patches/ue5.9-linux-win64.patch` is selected automatically when `Engine/Build/Build.version` reports 5.9
-(community-tested on the `5.9.0-preview-1` tag). Differences handled by the CLI for 5.9:
+`patches/ue5.9-linux-win64.patch` is selected automatically when `Engine/Build/Build.version` reports `5.9`
+(validated on `5.9.0-release`). Differences handled by the CLI for 5.9:
 
-- **Windows SDK 10.0.26100** is used for the `xwin` sysroot when a 5.9 engine is detected (5.8 keeps `10.0.22621`).
-  Both SDK versions can coexist side-by-side in the shared sysroot (`~/.local/share/ue-linux-win64/sysroot`). Override with `UE_WIN64_SDK_VERSION`.
+- **Windows SDK 10.0.26100** is used for the `xwin` sysroot when a 5.9 engine is detected (5.8 keeps `10.0.22621`),
+  pinned to the VS 2022 17.14 LTSC manifest (`MSVC 14.44.35211`). Both SDK versions can coexist side-by-side in the
+  shared sysroot (`~/.local/share/ue-linux-win64/sysroot`). Override with `UE_WIN64_SDK_VERSION`.
 - Recent `xwin` releases need `--use-winsysroot-style`; the lowercase `include`/`lib` folders it creates are
   renamed to `Include`/`Lib` as UBT expects.
-- The **actual clang version** is detected (UE 5.9 source builds can use the system clang, e.g. 23.x) instead of
-  assuming the bundled clang 20.1.8.
-- The AgilitySDK include folder is globbed instead of hard-coding `1.618.5`.
-- `setup-project` no longer writes `Compiler=Clang` to the project: the engine patch already forces Clang for Win64
+- The **actual clang version** is detected (supporting both Epic's bundled `v26_clang-20.1.8-rockylinux8` and system
+  clang, e.g. 23.x) instead of hard-coding a version.
+- `AgilitySDK` include folders (`1.618.5`, `1.619.3`, shared `Include`, and `Include/d3dx12`) are globbed with
+  case-folding header symlinks (`D3D12.h`, `D3D12Shader.h`, `D3DX12.h`, `DXGIFormat.h`).
+- `setup-project` does not write `Compiler=Clang` to the project: the engine patch already forces Clang for `Win64`
   on Linux hosts, and setting it per project changes warnings for *every* target (including the Linux editor)
   and forces a full rebuild of shared engine binaries.
 
-Community-tested on `5.9.0-preview-1` (PR #2): a Development test project and a Shipping C++ game (Paper2D/PaperZD, Enhanced Input, localization)
-packaged from Linux, running under Wine and on a real Windows 11 PC.
+Tested end-to-end on `5.9.0-release` (and community-tested on `5.9.0-preview-1` in PR #2): full engine build, C++
+`Win64 Shipping` packaging (`Vulkan SM5/SM6`, `BootstrapPackagedGame`, `AgilitySDK 1.619.3`), and execution under Wine
+(`VULKAN_SM6`) and Windows 11.
 
 ---
 
 ## Quick Start
 
-### 1. Prepare your Unreal Engine 5.8 (or experimental 5.9-preview) source build (one-time per engine version)
+### 1. Prepare your Unreal Engine 5.8 or 5.9 source build (one-time per engine version)
 
 ```bash
 ue-linux-win64 setup-engine /path/to/UnrealEngine
@@ -79,7 +82,7 @@ Adds `[/Script/WindowsTargetPlatform.WindowsTargetSettings]` to `Config/DefaultE
 ue-linux-win64 package /path/to/MyProject --config Shipping
 ```
 
-The packaged Windows build is written to `<MyProject>/Saved/StagedBuilds/Win64_Package/Windows`.
+The packaged Windows build is written to `<MyProject>/Saved/StagedBuilds/Win64_Package`.
 
 ### 4. Check Status
 

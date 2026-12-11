@@ -29,7 +29,7 @@
     packages.${system} = {
       ue-linux-win64 = pkgs.stdenvNoCC.mkDerivation {
         pname = "ue-linux-win64";
-        version = "0.1.0";
+        version = "0.2.0";
         src = self;
         nativeBuildInputs = [pkgs.makeWrapper];
         installPhase = ''

@@ -12,10 +12,10 @@ index f19e015ff..c8e064e82 100644
  bUsesHostCompiler=true
  bUATClosesAfterLaunch=false
 diff --git a/Engine/Plugins/Media/WmfMedia/Source/WmfMedia/Public/WmfMediaHardwareVideoDecodingShaders.h b/Engine/Plugins/Media/WmfMedia/Source/WmfMedia/Public/WmfMediaHardwareVideoDecodingShaders.h
-index 27253f1a0..f7e7cfe31 100644
+index 080d03e46..9a20508ab 100644
 --- a/Engine/Plugins/Media/WmfMedia/Source/WmfMedia/Public/WmfMediaHardwareVideoDecodingShaders.h
 +++ b/Engine/Plugins/Media/WmfMedia/Source/WmfMedia/Public/WmfMediaHardwareVideoDecodingShaders.h
-@@ -38,8 +38,7 @@ public:
+@@ -39,8 +39,7 @@ public:
  
  	static bool ShouldCompilePermutation(const FGlobalShaderPermutationParameters& Parameters)
  	{
@@ -26,10 +26,10 @@ index 27253f1a0..f7e7cfe31 100644
  
  	static void ModifyCompilationEnvironment(const FGlobalShaderPermutationParameters& Parameters, FShaderCompilerEnvironment& OutEnvironment)
 diff --git a/Engine/Source/Developer/Windows/WindowsTargetPlatformSettings/Public/GenericWindowsTargetPlatformSettings.h b/Engine/Source/Developer/Windows/WindowsTargetPlatformSettings/Public/GenericWindowsTargetPlatformSettings.h
-index 48728995d..2d8f5d69c 100644
+index c73c5bba7..9cdd2276c 100644
 --- a/Engine/Source/Developer/Windows/WindowsTargetPlatformSettings/Public/GenericWindowsTargetPlatformSettings.h
 +++ b/Engine/Source/Developer/Windows/WindowsTargetPlatformSettings/Public/GenericWindowsTargetPlatformSettings.h
-@@ -4,6 +4,7 @@
+@@ -5,6 +5,7 @@
  
  #include "CoreMinimal.h"
  #include "Common/TargetPlatformSettingsBase.h"
@@ -37,7 +37,7 @@ index 48728995d..2d8f5d69c 100644
  #include "Misc/ConfigCacheIni.h"
  #if WITH_ENGINE
  	#include "StaticMeshResources.h"
-@@ -118,21 +119,24 @@ public:
+@@ -119,21 +120,24 @@ public:
  		// no shaders needed for dedicated server target
  		if (!TProperties::IsServerOnly())
  		{
@@ -66,7 +66,7 @@ index 48728995d..2d8f5d69c 100644
  		}
  	}
  
-@@ -174,6 +178,14 @@ public:
+@@ -175,6 +179,14 @@ public:
  			}
  		}
  
@@ -81,7 +81,7 @@ index 48728995d..2d8f5d69c 100644
  		return OutFormats;
  	}
  
-@@ -205,9 +217,11 @@ public:
+@@ -206,9 +218,11 @@ public:
  			static const TArray<FName> CachedFormats = GetAllTargetedShaderFormatsInternal(RelevantSettings);
  			OutFormats = CachedFormats;
  
@@ -93,7 +93,7 @@ index 48728995d..2d8f5d69c 100644
  		}
  	}
  
-@@ -238,7 +252,9 @@ public:
+@@ -239,7 +253,9 @@ public:
  
  	virtual void GetShaderFormatModuleHints(TArray<FName>& OutModuleNames) const override
  	{
@@ -104,10 +104,10 @@ index 48728995d..2d8f5d69c 100644
  		OutModuleNames.Add(TEXT("VulkanShaderFormat"));
  	}
 diff --git a/Engine/Source/Programs/UnrealBuildTool/Configuration/Descriptors/TargetDescriptor.cs b/Engine/Source/Programs/UnrealBuildTool/Configuration/Descriptors/TargetDescriptor.cs
-index 16488f493..3b3a28140 100644
+index 4c3fde3e1..91003ae8b 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/Configuration/Descriptors/TargetDescriptor.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/Configuration/Descriptors/TargetDescriptor.cs
-@@ -477,6 +477,16 @@ namespace UnrealBuildTool
+@@ -478,6 +478,16 @@ namespace UnrealBuildTool
  				throw new BuildException("No configurations specified for target");
  			}
  
@@ -125,10 +125,10 @@ index 16488f493..3b3a28140 100644
  			if (bCreateSimplifiedDescriptors)
  			{
 diff --git a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/MicrosoftPlatformSDK.cs b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/MicrosoftPlatformSDK.cs
-index 66169f171..18344b466 100644
+index 956a67ccb..1f96eaae8 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/MicrosoftPlatformSDK.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/MicrosoftPlatformSDK.cs
-@@ -32,14 +32,8 @@ namespace UnrealBuildTool
+@@ -33,14 +33,8 @@ namespace UnrealBuildTool
  		{
  		}
  
@@ -143,7 +143,7 @@ index 66169f171..18344b466 100644
  			// use the PreferredWindowsSdkVersions array to find the SDK version that UBT will use to build with - 
  			VersionNumber? WindowsVersion;
  			if (TryGetWindowsSdkDir(null, Logger, out WindowsVersion, out _))
-@@ -51,6 +45,30 @@ namespace UnrealBuildTool
+@@ -52,6 +46,30 @@ namespace UnrealBuildTool
  			return null;
  		}
  
@@ -174,7 +174,7 @@ index 66169f171..18344b466 100644
  		public override bool TryConvertVersionToInt(string? StringValue, out ulong OutValue, string? Hint)
  		{
  			OutValue = 0;
-@@ -126,7 +144,6 @@ namespace UnrealBuildTool
+@@ -127,7 +145,6 @@ namespace UnrealBuildTool
  		/// </summary>
  		/// <param name="Logger">Logger for output</param>
  		/// <returns>Map of version number to Windows SDK directories</returns>
@@ -182,7 +182,7 @@ index 66169f171..18344b466 100644
  		public static IReadOnlyDictionary<VersionNumber, DirectoryReference> FindWindowsSdkDirs(ILogger Logger)
  		{
  			// Update the cache of install directories, if it's not set
-@@ -141,7 +158,6 @@ namespace UnrealBuildTool
+@@ -142,7 +159,6 @@ namespace UnrealBuildTool
  		/// List all the installed Windows SDK versions
  		/// </summary>
  		/// <param name="Logger">Logger for output</param>
@@ -190,7 +190,7 @@ index 66169f171..18344b466 100644
  		public static void DumpWindowsSdkDirs(ILogger Logger)
  		{
  			IOrderedEnumerable<KeyValuePair<VersionNumber, DirectoryReference>> SortedSdkDirs = FindWindowsSdkDirs(Logger).OrderByDescending(x => x.Key);
-@@ -165,7 +181,6 @@ namespace UnrealBuildTool
+@@ -166,7 +182,6 @@ namespace UnrealBuildTool
  		/// </summary>
  		/// <param name="Logger">Logger for output</param>
  		/// <returns>Map of version number to universal CRT directories</returns>
@@ -198,7 +198,7 @@ index 66169f171..18344b466 100644
  		public static IReadOnlyDictionary<VersionNumber, DirectoryReference> FindUniversalCrtDirs(ILogger Logger)
  		{
  			if (CachedUniversalCrtDirs == null)
-@@ -185,7 +200,6 @@ namespace UnrealBuildTool
+@@ -186,7 +201,6 @@ namespace UnrealBuildTool
  		/// <param name="MinVersion">Optional minimum required version. Ignored if DesiredVesrion is specified</param>
  		/// <param name="MaxVersion">Optional maximum required version. Ignored if DesiredVesrion is specified</param>
  		/// <returns>True if the toolchain directory was found correctly</returns>
@@ -206,7 +206,7 @@ index 66169f171..18344b466 100644
  		public static bool TryGetWindowsSdkDir(string? DesiredVersion, ILogger Logger, [NotNullWhen(true)] out VersionNumber? OutSdkVersion, [NotNullWhen(true)] out DirectoryReference? OutSdkDir, VersionNumber? MinVersion = null, VersionNumber? MaxVersion = null)
  		{
  			// Get a map of Windows SDK versions to their root directories
-@@ -248,7 +262,6 @@ namespace UnrealBuildTool
+@@ -249,7 +263,6 @@ namespace UnrealBuildTool
  		/// <summary>
  		/// Updates the CachedWindowsSdkDirs and CachedUniversalCrtDirs variables
  		/// </summary>
@@ -214,7 +214,7 @@ index 66169f171..18344b466 100644
  		private static void UpdateCachedWindowsSdks(ILogger Logger)
  		{
  			Dictionary<VersionNumber, DirectoryReference> WindowsSdkDirs = new Dictionary<VersionNumber, DirectoryReference>();
-@@ -256,7 +269,7 @@ namespace UnrealBuildTool
+@@ -257,7 +270,7 @@ namespace UnrealBuildTool
  
  			// Enumerate the Windows 8.1 SDK, if present
  			DirectoryReference? InstallDir_8_1;
@@ -223,7 +223,7 @@ index 66169f171..18344b466 100644
  			{
  				if (FileReference.Exists(FileReference.Combine(InstallDir_8_1, "Include", "um", "windows.h")))
  				{
-@@ -305,19 +318,34 @@ namespace UnrealBuildTool
+@@ -306,19 +319,34 @@ namespace UnrealBuildTool
  		/// </summary>
  		/// <param name="RootDirs">Receives all the Windows 10 sdk root directories</param>
  		/// <param name="Logger">Logger for output</param>
@@ -265,7 +265,7 @@ index 66169f171..18344b466 100644
  			}
  
  			DirectoryReference? HostAutoSdkDir;
-@@ -949,6 +977,58 @@ namespace UnrealBuildTool
+@@ -950,6 +978,58 @@ namespace UnrealBuildTool
  						}
  					}
  				}
@@ -324,7 +324,7 @@ index 66169f171..18344b466 100644
  				return ToolChains;
  			});
  		}
-@@ -1193,7 +1273,33 @@ namespace UnrealBuildTool
+@@ -1194,7 +1274,33 @@ namespace UnrealBuildTool
  			{
  				FileVersionInfo VersionInfo = FileVersionInfo.GetVersionInfo(CompilerFile.FullName);
  				VersionNumber Version = new VersionNumber(VersionInfo.FileMajorPart, VersionInfo.FileMinorPart, VersionInfo.FileBuildPart);
@@ -359,7 +359,7 @@ index 66169f171..18344b466 100644
  
  				int Rank = PreferredClangVersions.TakeWhile(x => !x.Contains(Version)).Count();
  
-@@ -1342,6 +1448,19 @@ namespace UnrealBuildTool
+@@ -1343,6 +1449,19 @@ namespace UnrealBuildTool
  				{
  					return false;
  				}
@@ -380,10 +380,10 @@ index 66169f171..18344b466 100644
  				{
  					return false;
 diff --git a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/UEBuildWindows.cs b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/UEBuildWindows.cs
-index 2707244cd..798178606 100644
+index 3e447ea57..3066b8766 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/UEBuildWindows.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/UEBuildWindows.cs
-@@ -1299,7 +1299,6 @@ namespace UnrealBuildTool
+@@ -1300,7 +1300,6 @@ namespace UnrealBuildTool
  		/// </summary>
  		/// <param name="Target">Stanard target object</param>
  		/// <returns></returns>
@@ -391,7 +391,7 @@ index 2707244cd..798178606 100644
  		protected virtual VCEnvironment CreateVCEnvironment(TargetRules Target)
  		{
  			return VCEnvironment.Create(Target.WindowsPlatform.Compiler, Target.WindowsPlatform.ToolChain, Platform, Target.WindowsPlatform.Architecture, Target.WindowsPlatform.CompilerVersion, Target.WindowsPlatform.ToolchainVersion, Target.WindowsPlatform.WindowsSdkVersion, null, Target.WindowsPlatform.bUseCPPWinRT, Target.WindowsPlatform.bAllowClangLinker, Target.WindowsPlatform.bAllowRadLinker, Logger);
-@@ -1312,6 +1311,15 @@ namespace UnrealBuildTool
+@@ -1313,6 +1312,15 @@ namespace UnrealBuildTool
  		{
  			base.ValidateTarget(Target);
  
@@ -407,7 +407,7 @@ index 2707244cd..798178606 100644
  			if (Platform == UnrealTargetPlatform.Win64)
  			{
  				Target.WindowsPlatform.Architecture = Target.Architecture;
-@@ -1485,7 +1493,7 @@ namespace UnrealBuildTool
+@@ -1486,7 +1494,7 @@ namespace UnrealBuildTool
  
  			Target.bCompileISPC = true;
  
@@ -416,7 +416,7 @@ index 2707244cd..798178606 100644
  			{
  				// Initialize the VC environment for the target, and set all the version numbers to the concrete values we chose
  				Target.WindowsPlatform.Environment = CreateVCEnvironment(Target);
-@@ -1804,7 +1812,6 @@ namespace UnrealBuildTool
+@@ -1805,7 +1813,6 @@ namespace UnrealBuildTool
  			return arch.ToString();
  		}
  
@@ -424,10 +424,15 @@ index 2707244cd..798178606 100644
  		public static bool TryGetWindowsSdkDir(string? DesiredVersion, ILogger Logger, [NotNullWhen(true)] out VersionNumber? OutSdkVersion, [NotNullWhen(true)] out DirectoryReference? OutSdkDir)
  		{
  			return MicrosoftPlatformSDK.TryGetWindowsSdkDir(DesiredVersion, Logger, out OutSdkVersion, out OutSdkDir);
-@@ -1921,6 +1928,40 @@ namespace UnrealBuildTool
+@@ -1922,6 +1929,45 @@ namespace UnrealBuildTool
  		/// <param name="Target">The target being build</param>
  		public override void ModifyModuleRulesForOtherPlatform(string ModuleName, ModuleRules Rules, ReadOnlyTargetRules Target)
  		{
++			if (!UEBuildPlatform.IsPlatformAvailableForTarget(Platform, Target, bIgnoreSDKCheck: true))
++			{
++				return;
++			}
++
 +			if (Target.Platform == UnrealTargetPlatform.Linux)
 +			{
 +				bool bBuildShaderFormats = Target.bForceBuildShaderFormats;
@@ -449,7 +454,7 @@ index 2707244cd..798178606 100644
 +						}
 +					}
 +
-+					if (ModuleName == "UnrealEd")
++					if (ModuleName == "UnrealEd" && Target.bBuildDeveloperTools)
 +					{
 +						Rules.DynamicallyLoadedModuleNames.Add("WindowsPlatformEditor");
 +					}
@@ -465,7 +470,7 @@ index 2707244cd..798178606 100644
  		}
  
  		/// <summary>
-@@ -2102,7 +2143,7 @@ namespace UnrealBuildTool
+@@ -2103,7 +2149,7 @@ namespace UnrealBuildTool
  			LinkEnvironment.SystemLibraries.Add("ws2_32.lib");
  			LinkEnvironment.SystemLibraries.Add("dbghelp.lib");
  			LinkEnvironment.SystemLibraries.Add("comctl32.lib");
@@ -475,10 +480,10 @@ index 2707244cd..798178606 100644
  			LinkEnvironment.SystemLibraries.Add("user32.lib");
  			LinkEnvironment.SystemLibraries.Add("gdi32.lib");
 diff --git a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCEnvironment.cs b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCEnvironment.cs
-index 8f6424054..cfe0eb5ad 100644
+index 0f0791f6a..0bc744f3f 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCEnvironment.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCEnvironment.cs
-@@ -126,7 +126,6 @@ namespace UnrealBuildTool
+@@ -127,7 +127,6 @@ namespace UnrealBuildTool
  		/// </summary>
  		/// <param name="Params">Main constructor parameters</param>
  		/// <param name="Logger">Logger for output</param>
@@ -486,7 +491,7 @@ index 8f6424054..cfe0eb5ad 100644
  		public VCEnvironment(VCEnvironmentParameters Params, ILogger Logger)
  		{
  			Compiler = Params.Compiler;
-@@ -275,6 +274,10 @@ namespace UnrealBuildTool
+@@ -276,6 +275,10 @@ namespace UnrealBuildTool
  		{
  			if (bAllowClangLinker && Compiler.IsClang())
  			{
@@ -497,7 +502,7 @@ index 8f6424054..cfe0eb5ad 100644
  				// Since obj files could be LLVM IR Stream file format (when building with ltcg) we can't use link.exe. UbaObjTool support all formats and produce identical lib files as link.exe when running non-ltcg
  #pragma warning disable CA1308 // Normalize strings to uppercase - the directory names are lowercased in VCS
  				DirectoryReference Dir = DirectoryReference.Combine(Unreal.EngineDirectory, "Binaries", "Win64", "UnrealBuildAccelerator", RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant());
-@@ -349,7 +352,6 @@ namespace UnrealBuildTool
+@@ -350,7 +353,6 @@ namespace UnrealBuildTool
  		/// <summary>
  		/// Sets up the standard compile environment for the toolchain
  		/// </summary>
@@ -505,7 +510,7 @@ index 8f6424054..cfe0eb5ad 100644
  		private void SetupEnvironment(ILogger Logger)
  		{
  			string ArchFolder = Architecture.WindowsSystemLibDir;
-@@ -436,7 +438,6 @@ namespace UnrealBuildTool
+@@ -437,7 +439,6 @@ namespace UnrealBuildTool
  		/// <param name="bAllowRadLinker">Allow use of Rad linker</param>
  		/// <param name="Logger">Logger for output</param>
  		/// <returns>New environment object with paths for the given settings</returns>
@@ -513,7 +518,7 @@ index 8f6424054..cfe0eb5ad 100644
  		public static VCEnvironment Create(WindowsCompiler Compiler, WindowsCompiler ToolChain, UnrealTargetPlatform Platform, UnrealArch Architecture, string? CompilerVersion, string? ToolchainVersion, string? WindowsSdkVersion, string? SuppliedSdkDirectoryForVersion, bool bUseCPPWinRT, bool bAllowClangLinker, bool bAllowRadLinker, ILogger Logger)
  		{
  			return Create(new VCEnvironmentParameters(Compiler, ToolChain, Platform, Architecture, CompilerVersion, ToolchainVersion, WindowsSdkVersion, SuppliedSdkDirectoryForVersion, bUseCPPWinRT, bAllowClangLinker, bAllowRadLinker, Logger), Logger);
-@@ -445,7 +446,6 @@ namespace UnrealBuildTool
+@@ -446,7 +447,6 @@ namespace UnrealBuildTool
  		/// <summary>
  		/// Creates an environment with the given parameters
  		/// </summary>
@@ -521,7 +526,7 @@ index 8f6424054..cfe0eb5ad 100644
  		public static VCEnvironment Create(VCEnvironmentParameters Params, ILogger Logger)
  		{
  			return new VCEnvironment(Params, Logger);
-@@ -515,7 +515,6 @@ namespace UnrealBuildTool
+@@ -516,7 +516,6 @@ namespace UnrealBuildTool
  		/// <param name="bAllowRadLinker">Allow use of Rad linker</param>
  		/// <param name="Logger">Logger for output</param>
  		/// <returns>Creation parameters for VC environment</returns>
@@ -530,10 +535,10 @@ index 8f6424054..cfe0eb5ad 100644
  		{
  			// Get the compiler version info
 diff --git a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCToolChain.cs b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCToolChain.cs
-index 29431e946..9d306e543 100644
+index fc9ba2e9d..26f8d9a94 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCToolChain.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/Platform/Windows/VCToolChain.cs
-@@ -2972,7 +2972,12 @@ namespace UnrealBuildTool
+@@ -2984,7 +2984,12 @@ namespace UnrealBuildTool
  					CompileAction.PrerequisiteItems.Add(IconFile);
  
  					// Setup the compile environment, setting the icon to use via a macro. This is used in Default.rc2.
@@ -548,10 +553,10 @@ index 29431e946..9d306e543 100644
  
  				// Apply the target settings for the resources
 diff --git a/Engine/Source/Programs/UnrealBuildTool/ToolChain/ISPCToolChain.cs b/Engine/Source/Programs/UnrealBuildTool/ToolChain/ISPCToolChain.cs
-index 48d1ed338..521196183 100644
+index 2e3e81e85..6d9772260 100644
 --- a/Engine/Source/Programs/UnrealBuildTool/ToolChain/ISPCToolChain.cs
 +++ b/Engine/Source/Programs/UnrealBuildTool/ToolChain/ISPCToolChain.cs
-@@ -620,7 +620,7 @@ namespace UnrealBuildTool
+@@ -621,7 +621,7 @@ namespace UnrealBuildTool
  			string ISPCArch = GetISPCArchTarget(CompileEnvironment.Platform, CompileEnvironment.Architecture);
  
  			// Build target triplet
@@ -560,7 +565,7 @@ index 48d1ed338..521196183 100644
  			GlobalArguments.Add($"--arch={ISPCArch}");
  			GlobalArguments.Add($"--target={TargetString}");
  			GlobalArguments.Add($"--emit-{GetISPCObjectFileFormat(CompileEnvironment.Platform)}");
-@@ -905,7 +905,7 @@ namespace UnrealBuildTool
+@@ -906,7 +906,7 @@ namespace UnrealBuildTool
  				CompileAction.bCanExecuteRemotely = true;
  				CompileAction.bCanExecuteInUBACrossArchitecture = false;
  
@@ -570,10 +575,10 @@ index 48d1ed338..521196183 100644
  					CompileAction.bCanExecuteInUBA = false;
  				}
 diff --git a/Engine/Source/Programs/Windows/BootstrapPackagedGame/Private/BootstrapPackagedGame.cpp b/Engine/Source/Programs/Windows/BootstrapPackagedGame/Private/BootstrapPackagedGame.cpp
-index 4b37e83d3..3149b1502 100644
+index df74bd6a2..67d8cff90 100644
 --- a/Engine/Source/Programs/Windows/BootstrapPackagedGame/Private/BootstrapPackagedGame.cpp
 +++ b/Engine/Source/Programs/Windows/BootstrapPackagedGame/Private/BootstrapPackagedGame.cpp
-@@ -373,6 +373,14 @@ int InstallMissingPrerequisites(const WCHAR* BaseDirectory, const WCHAR* ExecDir
+@@ -374,6 +374,14 @@ int InstallMissingPrerequisites(const WCHAR* BaseDirectory, const WCHAR* ExecDir
  				}
  			}
  			if (bInstallVCRedist)
@@ -588,7 +593,7 @@ index 4b37e83d3..3149b1502 100644
  			{
  				wcscat_s(MissingPrerequisites, TEXT("Microsoft Visual C++ 2015-2022 Redistributable "));
  				if (bIsARM64HostPlatform)
-@@ -528,10 +536,53 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
+@@ -529,10 +537,53 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
  
  	// Get the executable to run
  	WCHAR* ExecFile = FindBestExecFile(hInstance, BaseDirectory);
@@ -644,7 +649,7 @@ index 4b37e83d3..3149b1502 100644
  	}
  
  	// Get the directory containing the target to be executed
-@@ -561,6 +612,19 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
+@@ -562,6 +613,19 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
  
  	// Create a full command line for the program to run
  	WCHAR* BaseArgs = ReadResourceString(hInstance, MAKEINTRESOURCE(IDI_EXEC_ARGS));
@@ -665,10 +670,10 @@ index 4b37e83d3..3149b1502 100644
  	WCHAR* ChildCmdLine = new WCHAR[ChildCmdLineLength];
  	swprintf(ChildCmdLine, ChildCmdLineLength, L"\"%s\\%s\" %s %s", BaseDirectory, ExecFile, BaseArgs, CmdLine);
 diff --git a/Engine/Source/Runtime/Engine/Private/ShaderCompiler/ShaderCompiler.cpp b/Engine/Source/Runtime/Engine/Private/ShaderCompiler/ShaderCompiler.cpp
-index 5daa7a56b..dbc091223 100644
+index a597e71b2..c7662c34f 100644
 --- a/Engine/Source/Runtime/Engine/Private/ShaderCompiler/ShaderCompiler.cpp
 +++ b/Engine/Source/Runtime/Engine/Private/ShaderCompiler/ShaderCompiler.cpp
-@@ -5105,7 +5105,7 @@ void VerifyGlobalShaders(EShaderPlatform Platform, const ITargetPlatform* Target
+@@ -5110,7 +5110,7 @@ void VerifyGlobalShaders(EShaderPlatform Platform, const ITargetPlatform* Target
                              check(IsInGameThread());
                              FMessageDialog::Open(EAppMsgType::Ok, LOCTEXT("NoGlobalShader_Error", "Missing shader permutation. Please make sure cooking was successful and refer to Engine log for details."));
                          }
